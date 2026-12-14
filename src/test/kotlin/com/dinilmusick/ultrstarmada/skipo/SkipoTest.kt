@@ -87,8 +87,8 @@ class SkipoTest {
         assertFalse(unauthCtx.surface.authGate.isAuthenticated)
         assertEquals(UpdateCheckResult.OptionalUpdate(updateManifest), unauthCtx.updateResult)
         val bannerState = unauthCtx.surface.updateBannerState as ComponentState.Ready<AppUpdateBannerModel>
-        assertEquals("1.2.0", bannerState.value.latestVersion)
-        assertFalse(bannerState.value.mandatory)
+        assertEquals("1.2.0", bannerState.data.latestVersion)
+        assertFalse(bannerState.data.mandatory)
 
         authManager.saveSession(AuthSession("tok-1", "acct-42", 5000L))
         val authCtx = (runtime.bootstrap(manifest, nowEpochMs = 2000L, updateManifest = updateManifest, tokens = FrnlThemeTokens.DefaultLight) as GutResult.Ok).value
