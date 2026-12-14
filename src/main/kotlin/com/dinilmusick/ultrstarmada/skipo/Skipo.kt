@@ -182,7 +182,7 @@ class SkipoRuntime(
                     )
                 ) {
                     is GutResult.Ok -> ComponentState.Ready(banner.value)
-                    is GutResult.Err -> ComponentState.Failed(banner.error)
+                    is GutResult.Err -> ComponentState.Failed(banner.error.code, banner.error.message)
                 }
                 is UpdateCheckResult.MandatoryUpdate -> when (
                     val banner = AppUpdateBannerModel.fromRelease(
@@ -193,11 +193,11 @@ class SkipoRuntime(
                     )
                 ) {
                     is GutResult.Ok -> ComponentState.Ready(banner.value)
-                    is GutResult.Err -> ComponentState.Failed(banner.error)
+                    is GutResult.Err -> ComponentState.Failed(banner.error.code, banner.error.message)
                 }
                 is UpdateCheckResult.UpToDate -> ComponentState.Idle
                 is UpdateCheckResult.InvalidManifest -> ComponentState.Failed(
-                    GutError("INVALID_UPDATE_MANIFEST", updateResult.reason)
+                    "INVALID_UPDATE_MANIFEST", updateResult.reason
                 )
             }
         } else {
